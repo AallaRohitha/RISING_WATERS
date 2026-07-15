@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>No Flood</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="safe-page">
+
+<div id="leaves"></div>
+
+<div class="result-card safe">
+
+<h1>✅ WEATHER CONDITIONS ARE SAFE</h1>
+
+<h2>No Flood Predicted</h2>
+
+<p>
+
+The entered weather parameters indicate a low probability of flooding.
+
+Stay informed by monitoring local weather updates.
+
+</p>
+
+<a href="/predict">
+<button>Predict Again</button>
+</a>
+
+</div>
+
+<script>
+
+const leaves=document.getElementById("leaves");
+
+for(let i=0;i<80;i++){
+
+const leaf=document.createElement("div");
+
+leaf.classList.add("leaf");
+
+leaf.innerHTML="🍃";
+
+leaf.style.left=Math.random()*100+"vw";
+
+leaf.style.animationDuration=(5+Math.random()*5)+"s";
+
+leaf.style.animationDelay=Math.random()*5+"s";
+
+leaf.style.fontSize=(18+Math.random()*12)+"px";
+
+leaves.appendChild(leaf);
+
+}
+
+</script>
+
+</body>
+
+</html>

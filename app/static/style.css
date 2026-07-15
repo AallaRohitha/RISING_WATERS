@@ -1,0 +1,582 @@
+/* ===========================
+   GENERAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+}
+
+/* ===========================
+   HOME PAGE
+=========================== */
+
+.home-page{
+
+    background-image:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("images/homes.jpeg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    min-height:100vh;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+
+    width:100%;
+    background:rgba(0,0,0,.35);
+    padding:20px 0;
+    text-align:center;
+
+}
+
+header h1{
+
+    color:white;
+    font-size:42px;
+    letter-spacing:2px;
+
+}
+
+nav{
+
+    margin-top:15px;
+
+}
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
+    font-size:18px;
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    color:#00bfff;
+
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+
+}
+
+.overlay{
+
+    width:60%;
+    text-align:center;
+    color:white;
+
+}
+
+.overlay h2{
+
+    font-size:45px;
+    margin-bottom:25px;
+
+}
+
+.overlay p{
+
+    font-size:20px;
+    line-height:35px;
+    margin-bottom:40px;
+
+}
+
+.overlay button{
+
+    padding:18px 45px;
+    border:none;
+    border-radius:40px;
+    background:#007bff;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:.4s;
+
+}
+
+.overlay button:hover{
+
+    background:#0056b3;
+    transform:scale(1.08);
+
+}
+
+/* ===========================
+   PREDICTION FORM
+=========================== */
+
+.container{
+
+    width:70%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+
+}
+
+input{
+
+    width:45%;
+    padding:12px;
+    margin:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+
+}
+
+button{
+
+    background:#006699;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:#004466;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.overlay{
+
+    width:90%;
+
+}
+
+.overlay h2{
+
+    font-size:32px;
+
+}
+
+.overlay p{
+
+    font-size:18px;
+    line-height:30px;
+
+}
+
+.container{
+
+    width:95%;
+
+}
+
+input{
+
+    width:100%;
+
+}
+
+}
+/* ===========================
+   FLOOD RESULT PAGE
+=========================== */
+
+/* ===========================
+   FLOOD RESULT PAGE
+=========================== */
+
+.flood-page{
+
+background-image:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("images/flood.jpeg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+/* Rain Layer */
+
+#rain{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+.rain{
+
+position:absolute;
+
+width:2px;
+
+height:18px;
+
+background:linear-gradient(
+to bottom,
+rgba(255,255,255,0),
+rgba(180,220,255,.95)
+);
+
+border-radius:50%;
+
+transform:rotate(20deg);
+
+animation:rainFall linear infinite;
+
+}
+
+@keyframes rainFall{
+
+0%{
+
+transform:translateY(-150px) translateX(0px) rotate(20deg);
+
+opacity:0;
+
+}
+
+10%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(120vh) translateX(-60px) rotate(20deg);
+
+opacity:.8;
+
+}
+
+}
+
+/* Alert Card */
+
+.result-card{
+
+position:relative;
+
+z-index:10;
+
+width:650px;
+
+max-width:90%;
+
+padding:40px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(10px);
+
+border-radius:20px;
+
+text-align:center;
+
+color:white;
+
+}
+
+.result-card h1{
+
+font-size:42px;
+
+margin-bottom:15px;
+
+}
+
+.result-card h2{
+
+margin-bottom:20px;
+
+font-size:30px;
+
+}
+
+.result-card p{
+
+font-size:19px;
+
+line-height:32px;
+
+margin-bottom:30px;
+
+}
+
+.danger{
+
+border:3px solid red;
+
+box-shadow:0 0 30px red;
+
+}
+
+.result-card button{
+
+background:#d60000;
+
+padding:15px 35px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:40px;
+
+color:white;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.result-card button:hover{
+
+background:#ff0000;
+
+transform:scale(1.08);
+
+}
+/* ===========================
+   SAFE RESULT PAGE
+=========================== */
+
+.safe-page{
+
+background-image:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("images/safe.jpeg");
+
+background-size:cover;
+background-position:center;
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+}
+
+.safe{
+
+border:3px solid #00cc66;
+box-shadow:0 0 25px #00cc66;
+
+}
+
+.leaf{
+
+position:absolute;
+top:-40px;
+
+animation:leafFall linear infinite;
+
+}
+
+@keyframes leafFall{
+
+0%{
+
+transform:translateY(-50px) rotate(0deg);
+
+}
+
+50%{
+
+transform:translateY(50vh) translateX(30px) rotate(180deg);
+
+}
+
+100%{
+
+transform:translateY(110vh) translateX(-30px) rotate(360deg);
+
+}
+
+}
+/* ===========================
+   PREDICTION PAGE
+=========================== */
+
+.predict-page{
+
+background-image:
+linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)),
+url("images/form1.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+min-height:100vh;
+
+}
+
+.predict-page .container{
+
+width:60%;
+
+margin:40px auto;
+
+background:rgba(255,255,255,.82);
+
+backdrop-filter:blur(15px);
+
+border-radius:20px;
+
+padding:35px;
+
+box-shadow:0 12px 30px rgba(0,0,0,.25);
+
+}
+
+.predict-page h2{
+
+text-align:center;
+
+font-size:34px;
+
+color:#004d66;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#444;
+
+margin-bottom:25px;
+
+font-size:18px;
+
+}
+
+.predict-page input{
+
+width:45%;
+
+padding:14px;
+
+margin:10px;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+.predict-page input:focus{
+
+border:2px solid #007bff;
+
+outline:none;
+
+box-shadow:0 0 12px rgba(0,123,255,.3);
+
+}
+
+.predict-page button{
+
+background:#007bff;
+
+padding:15px 40px;
+
+font-size:18px;
+
+border-radius:40px;
+
+transition:.3s;
+
+}
+
+.predict-page button:hover{
+
+background:#0056b3;
+
+transform:scale(1.05);
+
+}
+
+@media(max-width:768px){
+
+.predict-page .container{
+
+width:95%;
+
+}
+
+.predict-page input{
+
+width:100%;
+
+}
+
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flood Alert</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="flood-page">
+
+<div id="rain"></div>
+
+<div class="result-card danger">
+
+<h1>⚠ FLOOD ALERT ⚠</h1>
+
+<h2>Flood is Predicted</h2>
+
+<p>
+
+High probability of flooding has been detected based on the
+weather conditions entered.
+
+Please take necessary precautions and follow local authority
+guidelines.
+
+</p>
+
+<a href="/predict">
+
+<button>Predict Again</button>
+
+</a>
+
+</div>
+
+<script>
+
+const rain=document.getElementById("rain");
+
+for(let i=0;i<180;i++){
+
+const drop=document.createElement("span");
+
+drop.className="rain";
+
+drop.style.left=Math.random()*100+"vw";
+
+drop.style.top=-(Math.random()*1200)+"px";
+
+drop.style.animationDuration=(0.7+Math.random()*0.6)+"s";
+
+drop.style.animationDelay=Math.random()*2+"s";
+
+rain.appendChild(drop);
+
+}
+
+</script>
+
+</body>
+
+</html>
